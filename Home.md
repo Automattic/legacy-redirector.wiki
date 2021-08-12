@@ -21,7 +21,7 @@ Redirects are stored as a custom post type and use the following fields:
 ## How are redirects created?
 There are three ways to create redirects:
 
-* WP Admin — visit the Redirect Manager -> Add Redirect WP Admin screen and add redirects individually.
-* WP-CLI and CSV — create redirects in bulk using a CSV file with the following mapping structure:
+* WP Admin — visit the Redirect Manager → Add Redirect WP Admin screen and add redirects individually.
+* [WP-CLI and CSV](https://github.com/Automattic/WPCOM-Legacy-Redirector/wiki/Adding-Redirects-from-a-CSV-File) — create redirects in bulk using a CSV file with the following mapping structure:
 * redirect_from_path,(redirect_to_post_id|redirect_to_path|redirect_to_url) .
-* Post meta — provide the meta_key for posts where the legacy URLs are stored.
+* [Post Meta Fields](https://github.com/Automattic/WPCOM-Legacy-Redirector/wiki/Adding-Redirects-from-Post-Meta-Fields) — provide the meta_key for posts where the legacy URLs are stored.
