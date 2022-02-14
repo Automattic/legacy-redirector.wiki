@@ -28,10 +28,10 @@ Redirects are stored as a custom post type and use the following fields:
 ## How are redirects created?
 There are three ways to create redirects:
 
-#### 1. Adding redirects from WordPress Admin 
+**1. Adding redirects from WordPress Admin**
 Visit the Redirect Manager → Add Redirect WP Admin screen and add redirects individually.
 
-#### 2. Adding redirects from a CSV file
+**2. Adding redirects from a CSV file**
 This method is recommended for **bulk import** redirects.
 
 Create a `.csv`  file and format the redirect URLs with **one** of the following mapping structures:
@@ -44,7 +44,7 @@ All of the methods above require that <code>redirect_from</code> values contain 
 
 Follow these instructions to add the redirect: https://github.com/Automattic/WPCOM-Legacy-Redirector/wiki/Adding-Redirects-from-a-CSV-File
 
-#### 3. Adding Redirects from Post Meta Fields
+**3. Adding Redirects from Post Meta Fields**
 This method creates a redirect **from the address** found in the meta field **to the post** that has the meta field.
 
 Follow these instructions to add the redirect: https://github.com/Automattic/WPCOM-Legacy-Redirector/wiki/Adding-Redirects-from-Post-Meta-Fields
