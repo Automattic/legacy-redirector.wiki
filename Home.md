@@ -48,3 +48,19 @@ Follow these instructions to add the redirect: https://github.com/Automattic/WPC
 This method creates a redirect **from the address** found in the meta field **to the post** that has the meta field.
 
 Follow these instructions to add the redirect: https://github.com/Automattic/WPCOM-Legacy-Redirector/wiki/Adding-Redirects-from-Post-Meta-Fields
+
+## How to identify a legacy redirect configured through this plugin?
+
+To identify a legacy redirect configured with the WPCOM-Legacy-Redirector plugin, initiate a CURL request for the `from` address of the redirect and look for a `x-legacy-redirect: HIT` in response headers as the plugin is configured to add this header to any URLs being redirected by it: https://github.com/Automattic/WPCOM-Legacy-Redirector/blob/32fc3ebae7d76bba6287cd21de67dfc71e705a54/includes/class-wpcom-legacy-redirector.php#L90
+
+## How to delete a redirect?
+
+To delete a redirect, we will first need the post ID in which the redirect is stored. This can be obtained by checking for the `from` address in the database, stored in the `post_title` field. For example, if the `from` address of a redirect is `automattic.com/work` the following SQL query should return the relevant post ID. For this example, the query is being run against a WPVIP environment using the `wp db query` command: 
+
+```
+"SELECT * FROM wp_posts WHERE post_type = 'vip-legacy-redirect' AND post_title = 'automattic.com/work';"
+```
+
+Once you have the post ID, deleting it through WP-CLI should suffice. For this example, we'll consider that the post ID for this redirect was 99. To delete it, we'll need to run the following WP-CLI command:
+
+`wp post delete 99 --post_type="vip-legacy-redirect"`
