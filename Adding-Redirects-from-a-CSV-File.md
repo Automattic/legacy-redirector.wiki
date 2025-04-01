@@ -3,12 +3,18 @@ Redirects from a CSV file can be added using this command:
 ```
 wp wpcom-legacy-redirector import-from-csv --csv=/tmp/my_redirects.csv
 ```
+## CSV File Path
 
-The CSV file (in this example, /tmp/my_redirects.csv) should consist of the **from** URL (without a domain, and including preceding slash, and including any multisite subsite path), followed by the **destination** address:
+The CSV file (in this example, `/tmp/my_redirects.csv`) can be local, or uploaded to your host. Each host is different, but you may find you need a file path like `/var/www/wp-content/uploads/my_redirects.csv` or similar to access it.
 
-`/old/legacy/path,/shiny/new/path`
+## CSV Contents
 
-`/another-legacy-path,http://my-other-domain.com/other-path`
+The CSV file should consist of the **from** URL (without a domain, and including preceding slash, and including any multisite subsite path), followed by the **destination** address. Each redirect pair should be on its own line. Here are two redirects
+
+```
+/old/legacy/path,/shiny/new/path
+/another-legacy-path,http://my-other-domain.com/other-path
+```
 
 The plugin will create a redirect from each source/legacy path to the destination address specified.
 
